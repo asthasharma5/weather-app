@@ -1,22 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Area, AreaChart, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Cloud, CloudRain, Sun, Wind, Droplets, Gauge, Search, Heart, Settings } from 'lucide-react';
+import { Cloud, CloudRain, Sun, Wind, Droplets, Search, Heart, Settings } from 'lucide-react';
 import * as weatherAPI from '../services/weatherAPI';
-import { 
-  toggleFavorite, 
-  setUnit, 
-  setCurrentWeather, 
-  setForecast, 
-  setHourly, 
-  setLoading, 
-  setError 
+import {
+  toggleFavorite,
+  setUnit,
+  setCurrentWeather,
+  setForecast,
+  setHourly,
+  setLoading,
+  setError
 } from '../store/weatherSlice';
 
 // Weather Icon Component
 const WeatherIcon = ({ condition, size = 24 }) => {
   const iconProps = { size, className: 'weather-icon' };
-  switch(condition?.toLowerCase()) {
+  switch (condition?.toLowerCase()) {
     case 'sunny':
     case 'clear':
       return <Sun {...iconProps} className="weather-icon sunny" />;
@@ -41,8 +41,8 @@ const WeatherCard = ({ city, data, onClick, isFavorite, onFavoriteToggle, unit }
           <h3 className="card-title">{city}</h3>
           <p className="card-date">{new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</p>
         </div>
-        <button 
-          className="favorite-btn" 
+        <button
+          className="favorite-btn"
           onClick={(e) => { e.stopPropagation(); onFavoriteToggle(); }}
         >
           <Heart size={20} fill={isFavorite ? '#ef4444' : 'none'} className={isFavorite ? 'favorite-active' : 'favorite-inactive'} />
@@ -117,14 +117,14 @@ const DetailedView = ({ city, weather, forecast, hourly, unit, onClose }) => {
 
           {/* Tabs */}
           <div className="tabs-container">
-            <button 
-              onClick={() => setActiveTab('forecast')} 
+            <button
+              onClick={() => setActiveTab('forecast')}
               className={`tab-btn ${activeTab === 'forecast' ? 'active' : ''}`}
             >
               7-Day Forecast
             </button>
-            <button 
-              onClick={() => setActiveTab('hourly')} 
+            <button
+              onClick={() => setActiveTab('hourly')}
               className={`tab-btn ${activeTab === 'hourly' ? 'active' : ''}`}
             >
               Hourly Forecast
@@ -146,8 +146,8 @@ const DetailedView = ({ city, weather, forecast, hourly, unit, onClose }) => {
                     <CartesianGrid strokeDasharray='3 3' stroke='var(--color-border)' />
                     <XAxis dataKey='date' stroke='var(--color-text-secondary)' />
                     <YAxis stroke='var(--color-text-secondary)' />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: 'var(--color-background-primary)', borderColor: 'var(--color-border)', borderRadius: '8px', color: 'var(--color-text-primary)' }} 
+                    <Tooltip
+                      contentStyle={{ backgroundColor: 'var(--color-background-primary)', borderColor: 'var(--color-border)', borderRadius: '8px', color: 'var(--color-text-primary)' }}
                     />
                     <Area type='monotone' dataKey='high' stroke='#3b82f6' fillOpacity={1} fill='url(#colorTemp)' />
                   </AreaChart>
@@ -193,8 +193,8 @@ const DetailedView = ({ city, weather, forecast, hourly, unit, onClose }) => {
                     <CartesianGrid strokeDasharray='3 3' stroke='var(--color-border)' />
                     <XAxis dataKey='time' stroke='var(--color-text-secondary)' />
                     <YAxis stroke='var(--color-text-secondary)' />
-                    <Tooltip 
-                      contentStyle={{ backgroundColor: 'var(--color-background-primary)', borderColor: 'var(--color-border)', borderRadius: '8px', color: 'var(--color-text-primary)' }} 
+                    <Tooltip
+                      contentStyle={{ backgroundColor: 'var(--color-background-primary)', borderColor: 'var(--color-border)', borderRadius: '8px', color: 'var(--color-text-primary)' }}
                     />
                     <Legend />
                     <Line type='monotone' dataKey='temp' stroke='#3b82f6' dot={false} strokeWidth={3} />
@@ -306,7 +306,7 @@ const SettingsModal = ({ unit, onUnitChange, onClose }) => {
 export default function Dashboard() {
   const dispatch = useDispatch();
   const { currentWeatherData, forecastData, hourlyData, favorites, unit, lastUpdated, error } = useSelector((state) => state.weather);
-  
+
   const [showDetailedView, setShowDetailedView] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [detailedData, setDetailedData] = useState(null);
@@ -353,6 +353,7 @@ export default function Dashboard() {
       });
     }, 60000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentWeatherData, lastUpdated, unit]);
 
   const handleAddCity = async (cityName) => {
